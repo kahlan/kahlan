@@ -111,7 +111,9 @@ class Pointcut
             );
             if ($process) {
                 $code = $this->_classes['node'];
-                $before = new $code($this->_before($child->isGenerator, $child->isVoid, $child->isNever), 'code');
+                // Returning a value from a constructor or a destructor is deprecated since PHP 8.6.
+                $isVoid = $child->isVoid || in_array(strtolower(ltrim($child->name, '&')), ['__construct', '__destruct'], true);
+                $before = new $code($this->_before($child->isGenerator, $isVoid, $child->isNever), 'code');
                 $before->parent = $child;
                 $before->function = $child;
                 $before->processable = false;

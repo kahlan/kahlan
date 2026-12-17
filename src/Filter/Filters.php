@@ -88,7 +88,7 @@ class Filters
         if (is_string($context)) {
             return $context . "::{$method}";
         }
-        return get_class($context) . '#' . spl_object_hash($context) . "::{$method}";
+        return get_class($context) . '#' . spl_object_id($context) . "::{$method}";
     }
 
     /**

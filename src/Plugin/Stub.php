@@ -77,7 +77,7 @@ class Stub
             throw new InvalidArgumentException("Can't Stub built-in PHP instances, create a test double using `Double::instance()`.");
         }
         $this->_needToBePatched = true;
-        return $this->_reference = $reference;
+        $this->_reference = $reference;
     }
 
     /**

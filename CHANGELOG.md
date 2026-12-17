@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+  * **Enhancement:** Add PHP 8.6 support. When upgrading, run Kahlan once with `--cc` to clear the JIT cache: classes patched by a previous version still return a value from their constructor, which is deprecated since PHP 8.6
   * **Enhancement:** Release the values a spec or group used once it has finished, to stop memory and time per spec growing over a run (#452)
   * **BC break:** `Log::data()` is now a getter/setter (`data($data = null)`): subclasses overriding it must accept the optional argument
   * **BC break:** A group's scope is cleared once the group has finished: reading `$group->scope()->foo` after `run()` no longer works (the root group's scope is kept)

@@ -349,7 +349,8 @@ class Suite
     public static function hash($reference)
     {
         if (is_object($reference)) {
-            return spl_object_hash($reference);
+            // Same format as `spl_object_hash()` on PHP 8.1+, which is deprecated since PHP 8.6.
+            return sprintf('%032x', spl_object_id($reference));
         }
         if (is_string($reference)) {
             return $reference;
