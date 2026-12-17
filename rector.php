@@ -12,6 +12,10 @@ return RectorConfig::configure()
         \Rector\Php73\Rector\FuncCall\StringifyStrNeedlesRector::class => [
             __DIR__ . '/src/Reporter/Coverage/Collector.php',
         ],
+        // Injects `\Kahlan\Plugin\Quit::quit` in patched code: `::class` would drop the leading backslash.
+        \Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class => [
+            __DIR__ . '/src/Jit/Patcher/Quit.php',
+        ],
     ])
     ->withPhpSets()
     ->withImportNames();
