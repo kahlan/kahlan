@@ -1,5 +1,13 @@
 # Change Log
 
+## Unreleased
+
+  * **Enhancement:** Release the values a spec or group used once it has finished, to stop memory and time per spec growing over a run (#452)
+  * **BC break:** `Log::data()` is now a getter/setter (`data($data = null)`): subclasses overriding it must accept the optional argument
+  * **BC break:** A group's scope is cleared once the group has finished: reading `$group->scope()->foo` after `run()` no longer works (the root group's scope is kept)
+  * **BC break:** The data of **passed** expectations is cleared once the spec has been reported: reporters reading it in `end()` get `[]` (failed data is kept)
+  * **BC break:** `Specification::logs()` and the `$return` argument of `Block::process()` are empty once a spec with a parent has ended (standalone specs, as used by `waitsFor()`, are unchanged)
+
 ## 6.1.3 (2026-10-13)
 
   * **Bugfix:** Fix Tree reporter crash when a failure occurs in a top-level or root suite hook (#447)

@@ -1507,6 +1507,30 @@ describe("Suite", function () {
 
         });
 
+        it("releases values passed to `expect()` in a spec returning its expectation", function () {
+
+            $refs = new ArrayObject();
+            $track = function () use ($refs) {
+                $object = new stdClass();
+                $refs[] = WeakReference::create($object);
+                return $object;
+            };
+
+            $this->root->describe("", function () use ($track) {
+
+                $this->it("expects an object", fn() => $this->expect($track())->toBeAnInstanceOf(stdClass::class));
+
+            });
+
+            $this->suite->run();
+            gc_collect_cycles();
+
+            expect($this->suite->status())->toBe(0);
+            expect($refs)->toHaveLength(1);
+            expect($refs[0]->get())->toBe(null);
+
+        });
+
         it("keeps failed expectation data for the end of run report", function () {
 
             $this->root->describe("", function () {

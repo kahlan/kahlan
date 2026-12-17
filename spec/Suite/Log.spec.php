@@ -29,6 +29,20 @@ describe("Log", function () {
 
     });
 
+    describe("->data()", function () {
+
+        it("gets and sets the matcher data", function () {
+
+            $log = new Log(['data' => ['actual' => 1, 'expected' => 2]]);
+            expect($log->data())->toBe(['actual' => 1, 'expected' => 2]);
+
+            expect($log->data([]))->toBe($log);
+            expect($log->data())->toBe([]);
+
+        });
+
+    });
+
     describe("->add()", function () {
 
         beforeEach(function () {

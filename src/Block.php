@@ -389,7 +389,11 @@ abstract class Block
 
         $suite::pop();
 
-        return $this->_return = $result;
+        // Only standalone blocks (e.g. `waitsFor()`) are read back after processing. Keeping the
+        // return value of blocks in the tree would retain tested values (e.g. `fn() => expect($x)`).
+        $this->_return = $this->_parent ? null : $result;
+
+        return $result;
     }
 
     /**
