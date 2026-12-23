@@ -1,6 +1,6 @@
 # Change Log
 
-## Unreleased
+## 6.2.0 (2026-12-23)
 
   * **Enhancement:** Add PHP 8.6 support. When upgrading, run Kahlan once with `--cc` to clear the JIT cache: classes patched by a previous version still return a value from their constructor, which is deprecated since PHP 8.6
   * **Enhancement:** Release the values a spec or group used once it has finished, to stop memory and time per spec growing over a run (#452)
