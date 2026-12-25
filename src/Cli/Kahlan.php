@@ -23,7 +23,7 @@ namespace Kahlan\Cli {
 
     class Kahlan
     {
-        public const VERSION = '6.2.0';
+        public const VERSION = '6.2.1';
 
         /**
          * Starting time.

@@ -1,5 +1,9 @@
 # Change Log
 
+## 6.2.1 (2026-12-25)
+
+  * **Bugfix:** Fix Monkey patching of files with CRLF line endings when a comment precedes a class call (#458)
+
 ## 6.2.0 (2026-12-23)
 
   * **Enhancement:** Add PHP 8.6 support. When upgrading, run Kahlan once with `--cc` to clear the JIT cache: classes patched by a previous version still return a value from their constructor, which is deprecated since PHP 8.6
