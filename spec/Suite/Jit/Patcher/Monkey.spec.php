@@ -116,6 +116,16 @@ describe("Monkey", function () {
 
         });
 
+        it("patches comments in files using CRLF line endings", function () {
+
+            $code = file_get_contents($this->path . '/Comment.php');
+            $nodes = Parser::parse(preg_replace('~\r?\n~', "\r\n", $code));
+            $expected = file_get_contents($this->path . '/CommentProcessed.php');
+            $actual = Parser::unparse($this->patcher->process($nodes));
+            expect($actual)->toBe(preg_replace('~\r?\n~', "\r\n", $expected));
+
+        });
+
     });
 
     describe("->patchable()", function () {

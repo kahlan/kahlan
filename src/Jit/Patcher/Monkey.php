@@ -114,7 +114,7 @@ class Monkey
 
         $alpha = '[\\\a-zA-Z_\\x7f-\\xff]';
         $alphanum = '[\\\a-zA-Z0-9_\\x7f-\\xff]';
-        $this->_regex = "/(\n*)(new\s+)?(?<!\:|\\\$|\>|{$alphanum})(\s*)({$alpha}{$alphanum}*)(\s*)(?=\(|;|::{$alpha}{$alphanum}*\s*\()/m";
+        $this->_regex = "/([\r\n]*)(new\s+)?(?<!\:|\\\$|\>|{$alphanum})(\s*)({$alpha}{$alphanum}*)(\s*)(?=\(|;|::{$alpha}{$alphanum}*\s*\()/m";
     }
 
     /**
