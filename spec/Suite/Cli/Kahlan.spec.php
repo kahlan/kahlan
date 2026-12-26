@@ -157,6 +157,7 @@ Configuration Options:
   --src=<path>                        Paths of source directories (default: `['src']`).
   --spec=<path>                       Paths of specification directories (default: `['spec']`).
   --grep=<pattern>                    A shell wildcard pattern (default: `['*Spec.php', '*.spec.php']`).
+  --filter=<text>                     Run only specs whose full name, including suite names, contains this text.
 
 Reporter Options:
 
@@ -301,6 +302,20 @@ EOD;
             $this->specs->loadConfig([
                 '--spec=spec/Fixture/Kahlan/Spec/PassTest.php',
                 '--pattern=*Test.php',
+                '--reporter=none'
+            ]);
+            $this->specs->run();
+            expect($this->specs->suite()->total())->toBe(1);
+            expect($this->specs->status())->toBe(0);
+
+        });
+
+        it("filters specs by their full name", function () {
+
+            $this->specs->loadConfig([
+                '--spec=spec/Fixture/Kahlan/Spec',
+                '--grep=*Test.php',
+                '--filter=Pass it pass',
                 '--reporter=none'
             ]);
             $this->specs->run();

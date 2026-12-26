@@ -107,6 +107,7 @@ namespace Kahlan\Cli {
             $commandLine->option('grep',      ['default' => ['*Spec.php', '*.spec.php']]);
             $commandLine->option('coverage',  ['type'    => 'string']);
             $commandLine->option('config',    ['default' => 'kahlan-config.php']);
+            $commandLine->option('filter',    ['type'    => 'string',  'default' => '']);
             $commandLine->option('part',      ['type'    => 'string',  'default' => '1/1']);
             $commandLine->option('ff',        ['type'    => 'numeric', 'default' => 0]);
             $commandLine->option('cc',        ['type'    => 'boolean', 'default' => false]);
@@ -275,6 +276,7 @@ Configuration Options:
   --src=<path>                        Paths of source directories (default: `['src']`).
   --spec=<path>                       Paths of specification directories (default: `['spec']`).
   --grep=<pattern>                    A shell wildcard pattern (default: `['*Spec.php', '*.spec.php']`).
+  --filter=<text>                     Run only specs whose full name, including suite names, contains this text.
 
 Reporter Options:
 
@@ -573,6 +575,7 @@ EOD;
             return Filters::run($this, 'run', [], fn($chain) => $this->suite()->run([
                 'reporters' => $this->reporters(),
                 'autoclear' => $this->commandLine()->get('autoclear'),
+                'filter'    => $this->commandLine()->get('filter'),
                 'part'      => trim($this->commandLine()->get('part')),
                 'ff'        => $this->commandLine()->get('ff')
             ]));

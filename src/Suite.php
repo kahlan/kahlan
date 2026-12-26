@@ -199,6 +199,7 @@ class Suite
             'reporters' => null,
             'autoclear' => [],
             'ff'        => 0,
+            'filter'    => '',
             'part'      => '1/1'
         ];
         $options += $defaults;
@@ -209,6 +210,9 @@ class Suite
 
         [$index, $total] = explode('/', $options['part']) + [null, null];
 
+        if ($options['filter'] !== '') {
+            $this->root()->filter($options['filter']);
+        }
         $this->root()->partition($index, $total);
 
         $this->report('start', ['total' => $this->active()]);
