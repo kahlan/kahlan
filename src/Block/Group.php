@@ -147,6 +147,20 @@ class Group extends Block
         return $stats;
     }
 
+    public function filter(string $text)
+    {
+        if (!$this->_loaded) {
+            $this->stats();
+        }
+        $this->_children = array_values(array_filter($this->_children, static function ($child) use ($text) {
+            if ($child instanceof Group) {
+                $child->filter($text);
+                return (bool) $child->children();
+            }
+            return strpos(implode(' ', $child->messages()), $text) !== false;
+        }));
+    }
+
     /**
      * Splits the specs in different partitions and only enable one.
      *
